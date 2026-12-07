@@ -367,6 +367,7 @@ const projects = [
         title: "Emmett",
         type: "open-source hover board",
         year: "2016",
+        categories: ["tech"],
         summary: "This was my effort to create a DIY one-wheel, self-balancing, electric skateboard. As the project progressed it became obvious this should be open-sourced. I was able to achieve decent accelerometer control and dealt with battery management, but got stuck handling the throttles of brushless electric motor controllers. I'd love to reboot this someday.",
         links: [
             { text: "Blog", url: "https://openemmett.tumblr.com/" },
@@ -494,6 +495,7 @@ const projects = [
         title: "iheartSEA",
         type: "local news aggregator",
         year: "2005",
+        categories: ["tech"],
         summary: "This project was a web platform expressing the unique online voice of different neighborhoods within the Seattle area. As people and businesses voiced their thoughts via their twitter account or blog it would join the stream. (Folks could also create an account directly). At its essence iheartsea.com was a news and chatter aggregator."
     },
     {
