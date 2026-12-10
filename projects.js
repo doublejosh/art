@@ -1,5 +1,6 @@
 // Project data configuration for Josh Lind Art Portfolio
 // categories: ["art"], ["tech"], or ["art", "tech"]. Omitted means ["art"].
+// size (optional): "small" (1x1), "big" (2x2), "wide" (2x1) or "tall" (1x2) card in the collage. Omitted uses an automatic rhythm.
 const projects = [
     {
         id: "sim-gallery",
@@ -229,6 +230,7 @@ const projects = [
     },
     {
         id: "puget-sound",
+        size: "small",
         title: "Puget Sound",
         type: "Topography in resin",
         year: "2023",
@@ -258,6 +260,7 @@ const projects = [
     },
     {
         id: "flower-sign",
+        size: "small",
         title: "Flower sign",
         type: "Outdoor field marker",
         year: "2023",
@@ -337,6 +340,7 @@ const projects = [
     },
     {
         id: "panels-of-futurescape",
+        size: "small",
         title: "Panels of Futurescape",
         type: "Animated panel series",
         year: "2020",
@@ -434,6 +438,7 @@ const projects = [
     },
     {
         id: "doctrine",
+        size: "small",
         title: "Doctrine",
         type: "Board game + stamp pieces",
         year: "2018",
@@ -525,6 +530,7 @@ const projects = [
     },
     {
         id: "self-portrait",
+        size: "small",
         title: "Doodle portrait",
         type: "painting",
         year: "2016",
@@ -551,6 +557,7 @@ const projects = [
     },
     {
         id: "sparkle-shoes",
+        size: "small",
         title: "Sparkle Shoes",
         type: "sensing lit footwear",
         year: "2014",
@@ -619,6 +626,7 @@ const projects = [
     },
     {
         id: "numbers",
+        size: "small",
         title: "Secret Numbers",
         type: "math painting",
         year: "2012",

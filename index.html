@@ -4,6 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>doublejosh :: art portfolio</title>
+    <script>
+        // Light by day, dark by night, using the visitor's local clock.
+        // Runs before first paint to avoid a flash; re-checks each minute so an open tab flips at dusk/dawn.
+        // Override for testing with ?theme=dark or ?theme=light.
+        (function () {
+            var DAY_START = 7;   // 7:00 am
+            var DAY_END = 19;    // 7:00 pm
+            var forced = new URLSearchParams(location.search).get('theme');
+            function apply() {
+                var h = new Date().getHours();
+                var theme = (forced === 'dark' || forced === 'light') ? forced
+                    : (h >= DAY_START && h < DAY_END ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            apply();
+            setInterval(apply, 60000);
+        })();
+    </script>
     <style>
         * {
             margin: 0;
@@ -72,72 +90,11 @@
             margin-bottom: 0;
         }
 
-        .timeline {
-            position: relative;
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 0 0 50px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: #e0e0e0;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-            padding-left: 80px;
-        }
-
-        .timeline-dot {
-            width: 8px;
-            height: 8px;
-            background: #000000;
-            border-radius: 50%;
-            position: absolute;
-            left: 46px;
-            top: 8px;
-        }
-
-        /* Tech: hollow dot. Art + tech: filled dot with a ring. */
-        .timeline-item.cat-tech .timeline-dot {
-            background: #ffffff;
-            border: 1.5px solid #2c5aa0;
-        }
-
-        .timeline-item.cat-art-tech .timeline-dot {
-            background: #2c5aa0;
-            box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #2c5aa0;
-        }
-
-        /* Tech pill, shown only on tech-only projects */
-        .project-category {
-            display: inline-block;
-            vertical-align: 1px;
-            background: #2c5aa0;
-            border: 1.5px solid #2c5aa0;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 600;
-            line-height: 1;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            margin-left: 10px;
-        }
-
         .category-filter {
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
         .category-filter button {
@@ -162,75 +119,243 @@
             color: #ffffff;
         }
 
-        .project-card {
-            background: #ffffff;
-            border: none;
-            padding: 0;
-            margin: 0;
-            width: 100%;
+        /* ---------- Collage ---------- */
+        .collage {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-auto-rows: 220px;
+            grid-auto-flow: dense;
+            gap: 10px;
+        }
+
+        .card {
+            --rx: 0deg;
+            --ry: 0deg;
+            position: relative;
+            min-width: 0;
+            border-radius: 10px;
+            overflow: hidden;
             cursor: pointer;
-            transition: all 0.3s ease;
-            border-radius: 8px;
+            background: #1a1a1a;
+            color: #ffffff;
+            isolation: isolate;
+            transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            outline: none;
         }
 
-        .project-card:hover .project-title {
-            color: #2c5aa0;
+        .card.size-big  { grid-column: span 2; grid-row: span 2; }
+        .card.size-wide { grid-column: span 2; }
+        .card.size-tall { grid-row: span 2; }
+
+        .card:hover,
+        .card:focus-visible {
+            transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+            z-index: 2;
         }
 
-        .project-title {
+        .card:focus-visible {
+            box-shadow: 0 0 0 3px #2c5aa0, 0 14px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        .card-media {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .card-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity 0.7s ease, transform 0.6s ease-out;
+        }
+
+        .card-img.active {
+            opacity: 1;
+        }
+
+        .card:hover .card-img,
+        .card:focus-visible .card-img {
+            transform: scale(1.08);
+        }
+
+        /* Scrim behind the bottom text; stronger on hover */
+        .card-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 40%);
+            transition: background 0.4s ease;
+        }
+
+        .card:hover .card-media::after,
+        .card:focus-visible .card-media::after {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.1) 100%);
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.6);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .card-pills {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill-year {
+            color: #dddddd;
+        }
+
+        .pill-tech {
+            background: #2c5aa0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.65rem;
+        }
+
+        .card-bottom {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .pill-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            white-space: normal;
+            line-height: 1.25;
+        }
+
+        .size-big .pill-title {
             font-size: 1.3rem;
-            font-weight: 500;
-            color: #000000;
-            margin-bottom: 4px;
-            line-height: 1.3;
+            padding: 6px 16px;
         }
 
-        .project-type {
-            color: #666666;
-            font-size: 0.85rem;
-            margin-bottom: 6px;
-            font-weight: 300;
+        .pill-type {
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-size: 0.65rem;
+            color: #e6e6e6;
         }
 
-        .project-year {
-            color: #999999;
-            font-weight: 300;
+        .card-summary {
             font-size: 0.8rem;
-            margin-bottom: 8px;
-        }
-
-        .project-summary {
-            color: #666666;
             line-height: 1.4;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
             font-weight: 300;
-            opacity: 0.8;
+            color: #f2f2f2;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(8px);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.45s ease;
         }
 
-        .project-links {
-            margin-top: 8px;
+        .size-big .card-summary,
+        .size-tall .card-summary {
+            -webkit-line-clamp: 6;
+            font-size: 0.88rem;
         }
 
-        .project-links a {
-            display: inline;
-            color: #2c5aa0;
-            text-decoration: underline;
-            font-size: 0.85rem;
-            margin-right: 12px;
+        .card:hover .card-summary,
+        .card:focus-visible .card-summary {
+            max-height: 9em;
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .project-links a:hover {
-            color: #1e3d6f;
-            text-decoration: none;
+        /* Placeholder cards: no image yet */
+        .card-placeholder .card-media {
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            transition: transform 0.6s ease-out;
         }
 
-        .no-content {
-            color: #999999;
-            font-style: italic;
-            font-size: 0.85rem;
+        .card-placeholder .card-media::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px);
+        }
+
+        .card-placeholder:hover .card-media,
+        .card-placeholder:focus-visible .card-media {
+            transform: scale(1.08);
+        }
+
+        .placeholder-title {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 42px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            color: rgba(255, 255, 255, 0.88);
+            transition: opacity 0.35s ease;
+        }
+
+        .card-placeholder:hover .placeholder-title,
+        .card-placeholder:focus-visible .placeholder-title {
+            opacity: 0.25;
+        }
+
+        @media (hover: none) {
+            .card-summary { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card,
+            .card:hover,
+            .card:focus-visible { transform: none; }
+            .card:hover .card-img,
+            .card:focus-visible .card-img,
+            .card-placeholder:hover .card-media { transform: none; }
+        }
+
+        @media (max-width: 560px) {
+            .collage {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 160px;
+                gap: 8px;
+            }
+
+            .size-big .pill-title { font-size: 1.05rem; }
+            .placeholder-title { font-size: 1.1rem; top: 38px; }
         }
 
         .stats {
@@ -248,24 +373,59 @@
             font-size: 1rem;
         }
 
+        /* ---------- Thank-you: a cut-out card ---------- */
         .thank-you {
+            --ty-bg: #fbfaf7;
+            --ty-line: #c9c4b8;
+            --ty-spot: rgba(44, 90, 160, 0.10);
+            --ty-ink: #000000;
+            --ty-muted: #666666;
+            --ty-cell: rgba(0, 0, 0, 0.03);
+            --mx: 50%;
+            --my: 0%;
+            position: relative;
             text-align: center;
-            padding: 40px 20px;
-            margin-top: 60px;
-            margin-bottom: 60px;
-            color: #666666;
-            background: #f9f9f9;
-            border: 1px solid #e0e0e0;
+            padding: 48px 32px 36px;
+            margin: 70px auto 60px;
             max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            color: var(--ty-muted);
+            background:
+                radial-gradient(420px circle at var(--mx) var(--my), var(--ty-spot), transparent 70%),
+                var(--ty-bg);
+            border: 2px dashed var(--ty-line);
+            border-radius: 14px;
+            transition: background-color 0.6s ease;
+        }
+
+        /* Scissors riding the cut line */
+        .thank-you .cut-mark {
+            position: absolute;
+            top: -0.95em;
+            left: 24px;
+            font-size: 1.4rem;
+            line-height: 1;
+            padding: 0 6px;
+            color: var(--ty-ink);
+            background: var(--ty-bg);
+            transition: left 2.4s cubic-bezier(0.45, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .thank-you:hover .cut-mark {
+            left: calc(100% - 24px - 1.4rem - 12px);
         }
 
         .thank-you h3 {
-            color: #000000;
-            margin-bottom: 15px;
-            font-size: 1.3rem;
-            font-weight: 400;
+            color: var(--ty-ink);
+            margin-bottom: 6px;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .thank-you h2.bio {
+            margin: 14px 0 18px;
         }
 
         .thank-you p {
@@ -273,6 +433,81 @@
             font-size: 0.95rem;
             margin-bottom: 8px;
             font-weight: 300;
+        }
+
+        .mediums {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 0 28px;
+        }
+
+        .mediums li {
+            --h: 210;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: hsl(var(--h) 70% 92%);
+            color: hsl(var(--h) 50% 28%);
+            transform: rotate(var(--tilt, 0deg));
+            transition: transform 0.25s ease;
+        }
+
+        .mediums li:nth-child(6n+1) { --h: 14;  --tilt: -2deg; }
+        .mediums li:nth-child(6n+2) { --h: 45;  --tilt: 1.5deg; }
+        .mediums li:nth-child(6n+3) { --h: 150; --tilt: -1deg; }
+        .mediums li:nth-child(6n+4) { --h: 200; --tilt: 2deg; }
+        .mediums li:nth-child(6n+5) { --h: 265; --tilt: -1.5deg; }
+        .mediums li:nth-child(6n+6) { --h: 330; --tilt: 1deg; }
+
+        .mediums li:hover {
+            transform: rotate(0deg) translateY(-2px) scale(1.06);
+        }
+
+        .ty-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 26px;
+            text-align: left;
+        }
+
+        .ty-cell {
+            background: var(--ty-cell);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .ty-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--ty-ink);
+            margin-bottom: 4px;
+        }
+
+        .thank-you .ty-signoff {
+            font-style: italic;
+            margin: 0;
+        }
+
+        @media (max-width: 560px) {
+            .thank-you { padding: 44px 20px 30px; }
+            .ty-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .thank-you .cut-mark { transition: none; }
+            .thank-you:hover .cut-mark { left: 24px; }
+            .mediums li, .mediums li:hover { transform: none; }
         }
 
         /* Project Overlay Styles */
@@ -501,19 +736,83 @@
             opacity: 0.7;
         }
 
+        /* ---------- Night theme (set by local time, see script in <head>) ---------- */
+        body {
+            transition: background-color 0.6s ease, color 0.6s ease;
+        }
+
+        html[data-theme="dark"] { color-scheme: dark; }
+
+        html[data-theme="dark"] body {
+            background: #111111;
+            color: #e8e8e8;
+        }
+
+        html[data-theme="dark"] header { color: #e8e8e8; border-bottom-color: #2a2a2a; }
+        html[data-theme="dark"] h1,
+        html[data-theme="dark"] h1 a,
+        html[data-theme="dark"] .thank-you h3,
+        html[data-theme="dark"] .overlay-title,
+        html[data-theme="dark"] .project-links-section h3,
+        html[data-theme="dark"] .media-gallery-section h3 { color: #f2f2f2; }
+
+        html[data-theme="dark"] a,
+        html[data-theme="dark"] .link-title,
+        html[data-theme="dark"] .media-video-link { color: #7aa7e8; }
+        html[data-theme="dark"] a:hover { color: #a8c6f0; }
+
+        html[data-theme="dark"] h2.bio,
+        html[data-theme="dark"] .subtitle,
+        html[data-theme="dark"] .overlay-type,
+        html[data-theme="dark"] .link-url,
+        html[data-theme="dark"] .overlay-close { color: #9a9a9a; }
+        html[data-theme="dark"] .overlay-year { color: #777777; }
+        html[data-theme="dark"] .overlay-summary { color: #cccccc; }
+
+        html[data-theme="dark"] .category-filter button { border-color: #2a2a2a; color: #9a9a9a; }
+        html[data-theme="dark"] .category-filter button:hover { border-color: #7aa7e8; color: #7aa7e8; }
+        html[data-theme="dark"] .category-filter button.active { background: #e8e8e8; border-color: #e8e8e8; color: #111111; }
+
+        html[data-theme="dark"] .card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+
+        html[data-theme="dark"] .stats {
+            background: #181818;
+            border-color: #2a2a2a;
+            color: #9a9a9a;
+        }
+
+        html[data-theme="dark"] .thank-you {
+            --ty-bg: #181818;
+            --ty-line: #3a3a3a;
+            --ty-spot: rgba(122, 167, 232, 0.12);
+            --ty-ink: #f2f2f2;
+            --ty-muted: #9a9a9a;
+            --ty-cell: rgba(255, 255, 255, 0.04);
+        }
+
+        html[data-theme="dark"] .mediums li {
+            background: hsl(var(--h) 35% 20%);
+            color: hsl(var(--h) 70% 80%);
+        }
+
+        html[data-theme="dark"] .overlay-content { background: #1a1a1a; }
+        html[data-theme="dark"] .overlay-header { border-bottom-color: #2a2a2a; }
+        html[data-theme="dark"] .overlay-close:hover { background: #2a2a2a; color: #f2f2f2; }
+
+        html[data-theme="dark"] .project-link-item,
+        html[data-theme="dark"] .media-thumbnail,
+        html[data-theme="dark"] .media-video-link {
+            background: #222222;
+            border-color: #333333;
+        }
+        html[data-theme="dark"] .project-link-item:hover,
+        html[data-theme="dark"] .media-video-link:hover {
+            background: #2a2a2a;
+            border-color: #7aa7e8;
+        }
+        html[data-theme="dark"] .media-thumbnail:hover { border-color: #7aa7e8; }
+
         @media (max-width: 768px) {
-            .timeline::before {
-                left: 30px;
-            }
-            
-            .timeline-item {
-                padding-left: 60px;
-            }
-            
-            .timeline-dot {
-                left: 26px;
-            }
-            
             h1 {
                 font-size: 2rem;
             }
@@ -563,8 +862,11 @@
             <button data-filter="tech">Tech</button>
         </nav>
 
-        <div class="timeline" id="timeline">
-        </div>
+    </div>
+
+    <main class="collage" id="collage"></main>
+
+    <div class="container">
 
         <!-- Project Overlay -->
         <div class="project-overlay" id="projectOverlay">
@@ -594,29 +896,55 @@
             </div>
         </div>
 
-        <div class="thank-you">
+        <section class="thank-you" id="thankYou">
+            <span class="cut-mark" aria-hidden="true">✁</span>
             <h3>I'm glad you're curious.</h3>
-           
+
             <h2 class="bio">
                 Josh has created art projects and tech experiments since the mid-90s and worked at startups since 2005.
                 His artwork is often interactive installations for group shows as well as smaller pieces.
-                His mediums include: woodworking, electronics, lights, audio, graphic design, inks stamps, and others.
                 He's from Washington state 1982, now on Camano Island.
             </h2>
 
-            <p><strong>Contact:</strong> <span>joshuaklind [at] gmail [dot] com</span></p>
+            <ul class="mediums" aria-label="Mediums">
+                <li>woodworking</li>
+                <li>electronics</li>
+                <li>lights</li>
+                <li>audio</li>
+                <li>graphic design</li>
+                <li>ink stamps</li>
+                <li>&amp; others</li>
+            </ul>
 
-            <p>
-                <strong>Galleries (Seattle, WA):</strong>
-                <br />
-                Passable
-                (<a href="https://totallylegitllc.com/exhibitions-and-events/" target="_blank">shows</a>, <a href="https://www.facebook.com/passable.art" target="_blank">social</a>)
-                Vermillion
-                (<a href="https://www.vermillionseattle.com/" target="_blank">social</a>)
-            </p>
+            <div class="ty-grid">
+                <div class="ty-cell">
+                    <span class="ty-label">Contact</span>
+                    joshuaklind [at] gmail [dot] com
+                </div>
+                <div class="ty-cell">
+                    <span class="ty-label">Galleries · Seattle, WA</span>
+                    Passable
+                    (<a href="https://totallylegitllc.com/exhibitions-and-events/" target="_blank">shows</a>, <a href="https://www.facebook.com/passable.art" target="_blank">social</a>)
+                    <br />
+                    Vermillion
+                    (<a href="https://www.vermillionseattle.com/" target="_blank">social</a>)
+                </div>
+            </div>
 
-             <p>Thank you to collaborators and co-conspirators. Maybe we should make some wacky stuff? Let's get started, I've got a few ideas.</p>
-        </div>
+            <p class="ty-signoff">Thank you to collaborators and co-conspirators. Maybe we should make some wacky stuff? Let's get started, I've got a few ideas.</p>
+        </section>
+        <script>
+            // Spotlight follows the cursor across the thank-you card.
+            (function () {
+                var el = document.getElementById('thankYou');
+                if (!el || !window.matchMedia('(hover: hover)').matches) return;
+                el.addEventListener('pointermove', function (e) {
+                    var r = el.getBoundingClientRect();
+                    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            })();
+        </script>
     </div>
 
     <script src="projects.js"></script>
@@ -658,13 +986,152 @@
             });
         }
 
+        // Thumbnails live in media/<id>/thumbs/<name>.jpg; fall back to the original if missing.
+        function thumbFor(path) {
+            const i = path.lastIndexOf('/');
+            return path.slice(0, i) + '/thumbs/' + path.slice(i + 1).replace(/\.[^.]+$/, '.jpg');
+        }
+
+        function setLayerImage(layer, path) {
+            if (layer.dataset.loaded) return;
+            layer.dataset.loaded = '1';
+            const thumb = thumbFor(path);
+            const probe = new Image();
+            probe.onload = () => { layer.style.backgroundImage = `url("${encodeURI(thumb)}")`; };
+            probe.onerror = () => { layer.style.backgroundImage = `url("${encodeURI(path)}")`; };
+            probe.src = thumb;
+        }
+
+        // Stable two-tone gradient per project for placeholder cards
+        function placeholderColors(id) {
+            let h = 0;
+            for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+            const hue = h % 360;
+            const hue2 = (hue + 40 + (h >> 8) % 60) % 360;
+            return [`hsl(${hue} 32% 34%)`, `hsl(${hue2} 38% 18%)`];
+        }
+
+        // Explicit `size` in projects.js wins; otherwise a rhythm over image cards.
+        function getCardSize(project, imageIndex) {
+            if (getCategoryClass(project) === 'cat-tech') return '';  // tech-only stays 1x1
+            if (project.size === 'small') return '';
+            if (project.size) return project.size;
+            if (imageIndex < 0) return '';
+            const beat = imageIndex % 7;
+            if (beat === 0) return 'big';
+            if (beat === 3) return 'wide';
+            if (beat === 5) return 'tall';
+            return '';
+        }
+
+        function truncate(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            const cut = text.substring(0, maxLength);
+            return cut.substring(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
+        }
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function buildCard(project, imageIndex) {
+            const images = (project.media && project.media.images) || [];
+            const size = getCardSize(project, images.length ? imageIndex : -1);
+
+            const card = el('div', 'card ' + getCategoryClass(project) + (size ? ' size-' + size : '') + (images.length ? '' : ' card-placeholder'));
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', project.title);
+
+            // Background media
+            const media = el('div', 'card-media');
+            const layers = images.slice(0, 4).map((path, i) => {
+                const layer = el('div', 'card-img' + (i === 0 ? ' active' : ''));
+                media.appendChild(layer);
+                return layer;
+            });
+            if (layers.length) {
+                setLayerImage(layers[0], images[0]);
+            } else {
+                const [c1, c2] = placeholderColors(project.id);
+                card.style.setProperty('--c1', c1);
+                card.style.setProperty('--c2', c2);
+                card.appendChild(el('div', 'placeholder-title', project.title));
+            }
+            card.appendChild(media);
+
+            // Top pills
+            const top = el('div', 'card-pills');
+            top.appendChild(el('span', 'pill pill-year', project.yearRange || project.year));
+            if (getCategoryClass(project) === 'cat-tech') {
+                top.appendChild(el('span', 'pill pill-tech', 'tech'));
+            }
+            card.appendChild(top);
+
+            // Bottom pills + summary
+            const bottom = el('div', 'card-bottom');
+            if (layers.length) bottom.appendChild(el('span', 'pill pill-title', project.title));
+            if (project.type) bottom.appendChild(el('span', 'pill pill-type', project.type));
+            bottom.appendChild(el('p', 'card-summary', truncate(project.summary || 'No description available.', 280)));
+            card.appendChild(bottom);
+
+            // Open overlay
+            card.onclick = () => openProjectOverlay(project);
+            card.onkeydown = e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProjectOverlay(project);
+                }
+            };
+
+            // Tilt toward the cursor
+            card.addEventListener('pointermove', e => {
+                if (reduceMotion.matches || e.pointerType !== 'mouse') return;
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+                card.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+            });
+
+            // Cycle through images while hovered
+            let timer = null;
+            let current = 0;
+            card.addEventListener('pointerenter', () => {
+                if (layers.length < 2 || reduceMotion.matches) return;
+                layers.forEach((layer, i) => setLayerImage(layer, images[i]));
+                timer = setInterval(() => {
+                    layers[current].classList.remove('active');
+                    current = (current + 1) % layers.length;
+                    layers[current].classList.add('active');
+                }, 1400);
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+                clearInterval(timer);
+                timer = null;
+                if (layers.length > 1) {
+                    layers[current].classList.remove('active');
+                    current = 0;
+                    layers[0].classList.add('active');
+                }
+            });
+
+            return card;
+        }
+
         // Render projects function
         function renderProjects() {
-            const timeline = document.getElementById('timeline');
+            const collage = document.getElementById('collage');
             const filter = getFilter();
 
-            // Clear existing timeline content
-            timeline.innerHTML = '';
+            collage.innerHTML = '';
 
             const visibleProjects = filter === 'all'
                 ? projects
@@ -674,93 +1141,22 @@
             const sortedProjects = [...visibleProjects].sort((a, b) => {
                 const aIsActive = a.yearRange && a.yearRange.includes('present');
                 const bIsActive = b.yearRange && b.yearRange.includes('present');
-                
+
                 // If both are active or both are not active, maintain original order
                 if (aIsActive === bIsActive) {
                     return projects.indexOf(a) - projects.indexOf(b);
                 }
-                
+
                 // Active projects come first
                 return aIsActive ? -1 : 1;
             });
-            
+
+            let imageIndex = 0;
             sortedProjects.forEach(project => {
-                const timelineItem = document.createElement('div');
-                timelineItem.className = 'timeline-item ' + getCategoryClass(project);
-                
-                // Create timeline dot
-                const dot = document.createElement('div');
-                dot.className = 'timeline-dot';
-                
-                // Create project card
-                const card = document.createElement('div');
-                card.className = 'project-card';
-                card.onclick = () => openProjectOverlay(project);
-                
-                // Project year
-                const year = document.createElement('div');
-                year.className = 'project-year';
-                year.textContent = project.yearRange || project.year;
-
-                // Tech pill, only for tech-only projects (the outliers)
-                if (getCategoryClass(project) === 'cat-tech') {
-                    const category = document.createElement('span');
-                    category.className = 'project-category';
-                    category.textContent = 'tech';
-                    year.appendChild(category);
-                }
-
-                // Project title
-                const title = document.createElement('h2');
-                title.className = 'project-title';
-                title.textContent = project.title;
-                
-                // Project type
-                const type = document.createElement('div');
-                type.className = 'project-type';
-                type.textContent = project.type;
-                
-                // Project summary
-                const summary = document.createElement('p');
-                summary.className = project.noContent ? 'project-summary no-content' : 'project-summary';
-                
-                let summaryText = project.summary || 'No description available.';
-                // Truncate long summaries at a word boundary
-                const maxLength = 280;
-                if (summaryText.length > maxLength) {
-                    const cut = summaryText.substring(0, maxLength);
-                    summaryText = cut.substring(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
-                }
-                summary.textContent = summaryText;
-                
-                // Project links (simplified for timeline view)
-                const linksContainer = document.createElement('div');
-                linksContainer.className = 'project-links';
-                
-                if (project.links && project.links.length > 0) {
-                    const linkCount = document.createElement('span');
-                    linkCount.style.color = '#666';
-                    linkCount.style.fontSize = '0.85rem';
-                    linkCount.textContent = `${project.links.length} link${project.links.length > 1 ? 's' : ''} →`;
-                    linksContainer.appendChild(linkCount);
-                }
-                
-                // Assemble card
-                card.appendChild(year);
-                card.appendChild(title);
-                card.appendChild(type);
-                card.appendChild(summary);
-                
-                if (project.links && project.links.length > 0) {
-                    card.appendChild(linksContainer);
-                }
-                
-                // Assemble timeline item
-                timelineItem.appendChild(dot);
-                timelineItem.appendChild(card);
-                
-                // Add to timeline
-                timeline.appendChild(timelineItem);
+                const hasImage = project.media && project.media.images && project.media.images.length > 0;
+                collage.appendChild(buildCard(project, imageIndex));
+                // Tech-only and explicitly sized cards don't take a beat of the size rhythm
+                if (hasImage && getCategoryClass(project) !== 'cat-tech' && !project.size) imageIndex++;
             });
         }
 
