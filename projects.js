@@ -9,6 +9,12 @@ const projects = [
         yearRange: "2026–present",
         categories: ["art", "tech"],
         summary: "A simulated artist colony where AI-driven moody artists pitch, join, and abandon art projects. The pieces they finish end up in a gallery you can browse.",
+        media: {
+            images: [
+                "media/sim-gallery/draft-7.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "sim.gallery", url: "https://sim.gallery/" }
         ]
@@ -21,8 +27,48 @@ const projects = [
         yearRange: "2026–present",
         categories: ["tech"],
         summary: "Community internet radio for Camano Island, streaming music 24/7 with listener playlists, local PSAs and event popups.",
+        media: {
+            images: [
+                "media/camano-fm/camano-fm-share.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "camano.fm", url: "https://camano.fm/" }
+        ]
+    },
+    {
+        id: "camano-arthop",
+        title: "Camano ArtHop",
+        type: "community arts event website",
+        year: "2026",
+        categories: ["art", "tech"],
+        summary: "Website for a local community arts event: a two-day gallery and studio tour across several Camano Island locations, with a holiday market, live music, and a live Camano FM broadcast.",
+        media: {
+            images: [
+                "media/camano-arthop/screenshot.jpg"
+            ],
+            videos: []
+        },
+        links: [
+            { text: "camanoarthop.com", url: "https://camanoarthop.com/" }
+        ]
+    },
+    {
+        id: "drone",
+        title: "Drone Synth",
+        type: "browser drone synthesizer",
+        year: "2026",
+        categories: ["tech"],
+        summary: "A drone synthesizer in the browser. Choose a key, chord and octave, stack sub, third, fifth and octave layers, shape the tone and ambience, and run it through a step sequencer.",
+        media: {
+            images: [
+                "media/drone/screenshot.jpg"
+            ],
+            videos: []
+        },
+        links: [
+            { text: "Play it", url: "https://doublejosh.github.io/Drone/" }
         ]
     },
     {
@@ -32,6 +78,12 @@ const projects = [
         year: "2026",
         categories: ["art", "tech"],
         summary: "Record a voice message onto a printed QR code. Then play it back on the second kiosk. Audio is stored on page.",
+        media: {
+            images: [
+                "media/voicemail/screenshot.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Live kiosk", url: "https://doublejosh.github.io/VoiceMail/" },
             { text: "GitHub", url: "https://github.com/doublejosh/VoiceMail" }
@@ -45,6 +97,12 @@ const projects = [
         yearRange: "2026–present",
         categories: ["tech"],
         summary: "Mobile app to go stay with friends more often. Publish your weekly availability or link a live calendar. Guests request dates by text message, no account needed.",
+        media: {
+            images: [
+                "media/friendsover/friendsover-share.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "friendsover.to", url: "https://friendsover.to/" }
         ]
@@ -57,6 +115,12 @@ const projects = [
         yearRange: "2025–present",
         categories: ["tech"],
         summary: "Platform for building custom AI chat agents with a set tone, goals, and personality. AI scaffolding with an agenda.",
+        media: {
+            images: [
+                "media/ynik/screenshot.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "yeahnoiknow.com", url: "https://yeahnoiknow.com/" }
         ]
@@ -69,6 +133,12 @@ const projects = [
         yearRange: "2020–present",
         categories: ["art", "tech"],
         summary: "An ongoing fortune-telling project: a web app that asks yes/no questions and deals out fortunes, plus Arduino code for a coin-triggered fortune machine with an LCD screen.",
+        media: {
+            images: [
+                "media/fortune-teller/screenshot.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Web app", url: "https://fortune.yeahnoiknow.com/" },
             { text: "Arduino starter", url: "https://github.com/doublejosh/FortuneExample" }
@@ -81,6 +151,12 @@ const projects = [
         year: "2025",
         categories: ["art", "tech"],
         summary: "Interactive animated eyes with keyboard controls for eye sets, behaviors, scripted sequences, tears, and eye tracking.",
+        media: {
+            images: [
+                "media/eyes/screenshot.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "eyes.doublejosh.com", url: "https://eyes.doublejosh.com/" },
             { text: "GitHub", url: "https://github.com/doublejosh/Eyes" }
@@ -93,6 +169,12 @@ const projects = [
         year: "2025",
         categories: ["tech"],
         summary: "A talk on vibe-coding: 20 slides with sample prompts, a project README, and human-written takeaways.",
+        media: {
+            images: [
+                "media/vibes/screenshot.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Slides", url: "https://vibes.doublejosh.com/" },
             { text: "GitHub", url: "https://github.com/doublejosh/vibes" }
@@ -120,7 +202,8 @@ const projects = [
         media: {
             images: [
                 "media/posters-future/2023-05-29 18.37.57.jpg",
-                "media/posters-future/2023-06-01 15.57.11.jpg"
+                "media/posters-future/2023-06-01 15.57.11.jpg",
+                "media/posters-future/2023-05-04 19.54.01.jpg"
             ],
             videos: []
         },
@@ -179,6 +262,12 @@ const projects = [
         type: "Outdoor field marker",
         year: "2023",
         summary: "Wood relief sign made for outdoor flower field to inform visitors of wildflowers.",
+        media: {
+            images: [
+                "media/flower-sign/2023-12-24 21.50.20.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photo", url: "https://www.dropbox.com/scl/fi/yyp942neu7mwbd02azebq/2023-12-24-21.50.20.jpg?rlkey=iaxrmcph2pa9391ugzgn9l0k7&st=7oq0g33c&dl=0" }
         ]
@@ -189,6 +278,12 @@ const projects = [
         type: "interactive toy",
         year: "2022",
         summary: "Child's toy with lights, buttons, and sounds to teach an infant their colors.",
+        media: {
+            images: [
+                "media/color-learning-box/2022-11-27 23.02.09.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Demo video", url: "https://www.dropbox.com/scl/fi/tuyp99jez7ld7c4d3gt6t/2022-11-28-12.52.29.mov?rlkey=x3x3gtipsa1g5o1eft1c6t9yf&st=ro2cyyjf&dl=0" },
             { text: "Insides", url: "https://www.dropbox.com/scl/fi/g2cg20k9cy9n25pxj874s/2022-11-27-23.02.09.jpg?rlkey=5gmfnf9d7bxcwhv2lukeouqwd&st=5nvlsvc1&dl=0" }
@@ -201,6 +296,12 @@ const projects = [
         year: "2020",
         yearRange: "2020–2021",
         summary: "Based on a classic fortune-telling machine, this installation presents a fortune based on choices and allows the user to vote on the what they received.",
+        media: {
+            images: [
+                "media/fortune-calibrator/fortune-calibrator.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photo", url: "https://www.dropbox.com/scl/fi/j394p9c95kdam9yorpjz7/68747470733a2f2f666972656261736573746f726167652e676f6f676c65617069732e636f6d2f76302f622f666f7274756e6563616c69627261746f722e61707073706f742e636f6d2f6f2f494d475f333534392e6a70673f616c743d6d65646961.jpeg?rlkey=zctlvsn1obhjjlzf8usxsnw7o&st=ixq6nyh3&dl=0" },
             { text: "Web frontend", url: "https://fortunecalibrator.firebaseapp.com" },
@@ -242,13 +343,13 @@ const projects = [
         summary: "Backlit coroplast panels to simulate servers racks and data center screens.",
         media: {
             images: [
-                "media/panels-of-futurescape/2023-05-29 18.37.57.jpg",
-                "media/panels-of-futurescape/2023-06-01 15.57.11.jpg"
+                "media/panels-of-futurescape/2018-07-02 22.15.37-frame.jpg",
+                "media/panels-of-futurescape/2018-07-11 21.44.07-frame.jpg"
             ],
             videos: []
         },
         links: [
-            { text: "Video", url: "hhttps://www.dropbox.com/scl/fi/7e2jzxwo496cjwvg3zpgz/2018-07-02-22.15.37.mov?rlkey=86p2x052aq1x8bwq0gogt4dof&st=ce9b5bqw&dl=0" },
+            { text: "Video", url: "https://www.dropbox.com/scl/fi/7e2jzxwo496cjwvg3zpgz/2018-07-02-22.15.37.mov?rlkey=86p2x052aq1x8bwq0gogt4dof&st=ce9b5bqw&dl=0" },
             { text: "Dual display", url: "https://www.dropbox.com/scl/fi/ccwxzpdkndrkrfcxu9svc/2018-07-11-21.44.07.mov?rlkey=zigx52pwlmhd94y714f4364rw&st=e52bvjkt&dl=0" },
         ]
     },
@@ -301,6 +402,13 @@ const projects = [
         year: "2019",
         yearRange: "2018, 2024",
         summary: "An immersive tiny bar experience of a mid-century, un-scale, hotel lobby. This \"roach motel\" features morphing wallpaper, resin poured roach wing chandelier, and a stained wooden bar. The staff are dressed as cockroaches of course. This piece was installed at the Golden Guy Alley for several years in BRC.",
+        media: {
+            images: [
+                "media/final-approach-motel/final-approach-motel-multiple.jpg",
+                "media/final-approach-motel/final-approach-rendering.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Website", url: "https://www.metafaux.com/finalapproachmotel/" },
             { text: "Instagram", url: "https://www.instagram.com/p/B2DfDh5JtLd/" },
@@ -312,6 +420,12 @@ const projects = [
         type: "large interactive game",
         year: "2018",
         summary: "Interactive two-player game comprised of a circular array of wifi-controlled multi-color LED stage lights and two large wireless nautical steering wheels. Players face one another across the circle and must spin their wheel… causing lights to illuminate in a series around the loop. The \"spinning\" lights decrease in speed with the game's goal to stop on the opposing player. This game was built using Wemos Arduino micro-controllers inserted into 24 outdoor 10W/12V LED flood lights, powered by lithium battery packs. Installed at Electric Sky Art Camp and Burien Arts-A-Glow.",
+        media: {
+            images: [
+                "media/light-skirmish/2017-09-09 20.12.28-frame.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Video 1", url: "https://www.dropbox.com/scl/fi/b3xpb3ak011cocd18jcsv/2017-09-09-20.17.22.mov?rlkey=cqo9tws4wh4kepfp1xorclvqv&st=k0fjl7d5&dl=0" },
             { text: "Color wash", url: "https://www.dropbox.com/scl/fi/mq9s2ecl53b9nzhitg6i8/2017-09-09-20.12.28.mov?rlkey=m3lwn7tbyc7wtqqstwd0mxadu&st=b08bra22&dl=0" },
@@ -324,6 +438,12 @@ const projects = [
         type: "Board game + stamp pieces",
         year: "2018",
         summary: "Board game With a theme of cult teachings and outcomes. Players use a set of symbols to acquire members and win.",
+        media: {
+            images: [
+                "media/doctrine/2022-04-12 20.03.12.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photos and symbols", url: "https://doublejosh.com/post/180098521733/the-first-artifacts-of-a-new-board-game-about" },
             { text: "Stamp study", url: "https://doublejosh.com/post/180294573228" },
@@ -355,6 +475,12 @@ const projects = [
         type: "geometric chandelier",
         year: "2016",
         summary: "A glowing star, comprised of two intersecting tetrahedron pyramids, constructed from clear tubes with RGB LEDs inside along each edge. The shape expresses a number of lighting patterns that are beautiful to watch and show off the geometry of the hanging art. It appears as a floating, mystical, 3D hexagram, Merkabah, geometric, alluring chandelier. The scale was 6 feet across.",
+        media: {
+            images: [
+                "media/lux-stellate/flickr-15328071935.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Read More & Parts list", url: "http://doublejosh.com/post/150948636018/light-star" },
             { text: "Photo 1", url: "http://f.cl.ly/items/28222V0w1W1W2e2T1S07/MEB_20140906_394.jpg" },
@@ -369,6 +495,12 @@ const projects = [
         year: "2016",
         categories: ["tech"],
         summary: "This was my effort to create a DIY one-wheel, self-balancing, electric skateboard. As the project progressed it became obvious this should be open-sourced. I was able to achieve decent accelerometer control and dealt with battery management, but got stuck handling the throttles of brushless electric motor controllers. I'd love to reboot this someday.",
+        media: {
+            images: [
+                "media/emmett/emmett-build.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Blog", url: "https://openemmett.tumblr.com/" },
             { text: "Instructions wiki", url: "https://github.com/doublejosh/emmett/wiki" }
@@ -380,6 +512,12 @@ const projects = [
         type: "rain and lightening umbrella",
         year: "2016",
         summary: "Provides a mobile stormy light show. A clear umbrella is lined with addressable LEDs on the spines, which display a random rain simulation. Occasionally thunder will strike at random intervals and strength. Care was taken to ensure natural effects. Useful to improve friends finding you.",
+        media: {
+            images: [
+                "media/stormbrella/youtube-thumb.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "GitHub code", url: "https://github.com/doublejosh/stormbrella" },
             { text: "Video", url: "https://www.youtube.com/watch?v=DrYusomXhdg" }
@@ -391,6 +529,12 @@ const projects = [
         type: "painting",
         year: "2016",
         summary: "Doodles with fine pen on canvas.",
+        media: {
+            images: [
+                "media/self-portrait/2022-03-15 22.22.51.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photo", url: "https://www.dropbox.com/scl/fi/z4qz4h3nhxayvcj6w7rs7/2022-03-15-22.22.51.jpg?rlkey=ahcqose2obombmdo0a3p4khw1&st=fwmtm225&dl=0" }
         ]
@@ -411,6 +555,12 @@ const projects = [
         type: "sensing lit footwear",
         year: "2014",
         summary: "Set of RGB LED rimmed sneakers with force sensor inputs that control the color as the wearer steps, dances or jumps for joy. The shoes have several light modes which can be cycled through with a \"double heel stomp\" action. Battery packs and controller is worn on the ankle.",
+        media: {
+            images: [
+                "media/sparkle-shoes/youtube-thumb.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Video in rainbow mode", url: "https://www.youtube.com/watch?v=D-02U-SUFkM" },
             { text: "Hardware diagram (PDF)", url: "http://f.cl.ly/items/3f1P363X432z3J3g2307/SparkleShoes.pdf" },
@@ -434,6 +584,12 @@ const projects = [
         type: "virtual weather window",
         year: "2013",
         summary: "Consists of a 2D array of Arduino controlled RGB LEDs which simulates slow flakes falling, rain pouring, and leaves tumbling down. It is presented behind a long vertical vintage (recovered) window. The viewer peers through the glass to watch seasons change as the randomized weather streams by. Now privately owned.",
+        media: {
+            images: [
+                "media/meteorolumen/youtube-thumb.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Just snow, just lights", url: "http://www.youtube.com/watch?v=U2_FuWgj0B8" },
             { text: "Single speed flakes", url: "http://www.youtube.com/watch?v=d0-1pvcFxM8" },
@@ -448,6 +604,12 @@ const projects = [
         type: "glowing orb array",
         year: "2013",
         summary: "A string of balloon lanterns, each with a microchipped RGB LED bulb, making them controllable inflatable light bulbs synchronized from an Arduino processor on the ground. The light patterns and simulated motion is done via phone/ethernet cords and connection terminals. This piece has been setup with helium as single vertical chain as well as in a 3D geometric (tetrahedron) array.",
+        media: {
+            images: [
+                "media/night-balloons/2016-01-26 16.13.55.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photo", url: "https://www.dropbox.com/scl/fi/0smye5jlfzi1h9p6s3e5i/2016-01-26-16.13.55.jpg?rlkey=ovp1azv6bwtjcih19rd3c0swt&st=tvx2ykkx&dl=0" },
             { text: "Video #1", url: "http://www.youtube.com/watch?v=B_QpBHy1OX4" },
@@ -461,6 +623,12 @@ const projects = [
         type: "math painting",
         year: "2012",
         summary: "",
+        media: {
+            images: [
+                "media/numbers/2024-04-04 13.12.34.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Photo", url: "https://www.dropbox.com/scl/fi/ustpxix157ut1e7qz9br2/2024-04-04-13.12.34.jpg?rlkey=2vq6odo8f9c527hy2453wy5ag&st=qxsuzy7k&dl=0" }
         ]

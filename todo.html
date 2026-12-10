@@ -131,6 +131,27 @@
             text-overflow: ellipsis;
         }
 
+        .img-todo {
+            color: #555;
+            font-size: 0.78rem;
+            max-width: 360px;
+        }
+
+        .img-todo a { color: #333; }
+
+        .who {
+            display: inline-block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 0 5px;
+            border-radius: 3px;
+            margin-right: 4px;
+        }
+
+        .who-josh   { background: #fde8c8; color: #8a5200; }
+        .who-claude { background: #dbeafe; color: #1e4fa0; }
+
         .links-cell {
             position: relative;
         }
@@ -182,6 +203,7 @@
 <body>
     <h1><a href="index.html">-✁- doublejosh --</a> &rsaquo; project status</h1>
     <p class="subtitle">Media and info completeness across all projects.</p>
+    <p class="subtitle" id="imageProgress"></p>
 
     <div class="legend">
         <span><span class="dot dot-yes"></span> has content</span>
@@ -200,6 +222,7 @@
                 <th>Links</th>
                 <th>Summary</th>
                 <th>Notes</th>
+                <th>Image to-do</th>
             </tr>
         </thead>
         <tbody id="tableBody"></tbody>
@@ -207,6 +230,24 @@
 
     <script src="projects.js"></script>
     <script>
+        // Image hunt: where to get an image for projects that don't have one yet.
+        // who: "josh" = needs a manual download / digging up; "claude" = can be fetched once unblocked.
+        const imageTodo = {
+            "whiskey-oclock":     { who: "josh", note: "Instagram prototype post, or a still from the Dropbox full-scale draft video (headless Chrome couldn't decode that .mov)." },
+            "timewarp":           { who: "josh", note: "Instagram \"Spiral\" post, or a still from the Dropbox gears video (.mov wouldn't decode)." },
+            "electric-sheep":     { who: "josh", note: "Download 1+ posters from the Instagram links (IG blocks scripted downloads)." },
+            "summer-rain":        { who: "josh", note: "Save the cover photo from the Hackster page (blocks scripted access)." },
+            "rain-cloud":         { who: "josh", note: "cl.ly photo link is dead. Mashable article mentions it but no photo found. Dig up original." },
+            "steve-robot":        { who: "josh", note: "Grab a slide image from SlideShare (blocks scripted access), or dig up a photo." },
+            "youre-on-the-money": { who: "josh", note: "Nothing online. Dig up." },
+            "shy-bamboo":         { who: "josh", note: "Nothing online. Dig up." },
+            "space-cat-vampire":  { who: "josh", note: "Nothing online. Dig up board/pieces photo." },
+            "radioator":          { who: "josh", note: "Nothing online. Dig up." },
+            "iheartsea":          { who: "josh", note: "Wayback snapshot renders unstyled. Dig up a screenshot/logo, or browse <a href=\"https://web.archive.org/web/*/iheartsea.com\" target=\"_blank\" rel=\"noopener\">archive</a>." },
+            "anthropornography":  { who: "josh", note: "Wayback snapshot is blank. Dig up packaging photos, or browse <a href=\"https://web.archive.org/web/*/anthropornography.com\" target=\"_blank\" rel=\"noopener\">archive</a>." },
+            "tacky-smack":        { who: "josh", note: "Wayback only has the launch-party placeholder. Dig up product photos, or browse <a href=\"https://web.archive.org/web/*/tackysmack.com\" target=\"_blank\" rel=\"noopener\">archive</a>." }
+        };
+
         function dot(cls, count) {
             const countStr = count > 0 ? `<span class="count">${count}</span>` : '';
             return `<span class="dot ${cls}"></span>${countStr}`;
@@ -236,6 +277,10 @@
                     : summary || '—';
 
                 const notes = p.noContent ? 'no content' : '';
+                const todo = images === 0 ? imageTodo[p.id] : null;
+                const imgTodo = images > 0 ? ''
+                              : todo ? `<span class="who who-${todo.who}">${todo.who}</span> ${todo.note}`
+                              : '<span class="who who-josh">josh</span> No source known yet.';
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
@@ -247,9 +292,14 @@
                     <td class="status-cell links-cell">${lnkDot}${lnkTooltip}</td>
                     <td class="status-cell">${sumDot}</td>
                     <td class="summary-preview">${notes || summaryText}</td>
+                    <td class="img-todo">${imgTodo}</td>
                 `;
                 tbody.appendChild(tr);
             });
+
+            const withImg = projects.filter(p => (p.media?.images?.length || 0) > 0).length;
+            document.getElementById('imageProgress').textContent =
+                `Images: ${withImg} of ${projects.length} projects (${projects.length - withImg} to go).`;
         }
 
         document.addEventListener('DOMContentLoaded', renderTable);
