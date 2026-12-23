@@ -4,6 +4,7 @@
 const projects = [
     {
         id: "sim-gallery",
+        size: "wide",
         title: "Sim Gallery",
         type: "AI artist colony simulation",
         year: "2026",
@@ -74,6 +75,7 @@ const projects = [
     },
     {
         id: "voicemail",
+        size: "small",
         title: "Voice Mail",
         type: "audio message kiosk",
         year: "2026",
@@ -128,6 +130,7 @@ const projects = [
     },
     {
         id: "fortune-teller",
+        size: "wide",
         title: "Fortune Teller",
         type: "web + Arduino fortune teller",
         year: "2020",
@@ -188,6 +191,12 @@ const projects = [
         year: "2024",
         yearRange: "2024–present",
         summary: "Giant digital clock with 7-segment displays made from whiskey bottles. The ends of rectangular bottles make up the pieces of this jumbo very-lo-res \"screen.\"",
+        media: {
+            images: [
+                "media/whiskey-oclock/amber-glass-display.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "Full-scale draft", url: "https://www.dropbox.com/scl/fi/e0usvywct9gnfwn3p9oga/2024-04-11-19.51.06.mov?rlkey=56707ki9c2csljepkwb06r2f1&st=r7sqivl0&dl=0" },
             { text: "Prototype video on IG", url: "https://www.instagram.com/p/C2JPbp2xCbY4JZXmIlpwT1ElLkkU41dVV2iL_A0/" },
@@ -249,6 +258,12 @@ const projects = [
         year: "2023",
         yearRange: "2023–present",
         summary: "This monthly DJ night features custom posters with an ongoing narrative about the rise and fall of robotic sheep deployed into a future culture.",
+        media: {
+            images: [
+                "media/electric-sheep/poster-18.jpg"
+            ],
+            videos: []
+        },
         links: [
             { text: "#18", url: "https://www.instagram.com/p/DJ7lCTvzD_i/" },
             { text: "#15", url: "https://www.instagram.com/p/DGRlRSKyHlt/" },
@@ -379,6 +394,7 @@ const projects = [
     },
     {
         id: "pop-agenda",
+        size: "big",
         title: "POPAGENDA",
         type: "mobile popups",
         year: "2019",
