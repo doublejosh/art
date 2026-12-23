@@ -130,7 +130,7 @@ const projects = [
     },
     {
         id: "fortune-teller",
-        size: "wide",
+        size: "small",
         title: "Fortune Teller",
         type: "web + Arduino fortune teller",
         year: "2020",
@@ -309,6 +309,7 @@ const projects = [
     },
     {
         id: "fortune-calibrator",
+        size: "big",
         title: "Fortune Calibrator",
         type: "arcade fortune machine",
         year: "2020",
